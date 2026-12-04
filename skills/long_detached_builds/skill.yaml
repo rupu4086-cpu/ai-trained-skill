@@ -1,0 +1,22 @@
+name: long_detached_builds
+title: Long Detached Builds
+description: Keep a multi-hour detached build alive across restarts and report checked progress, for renders, clip generation and other long jobs.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:29f98d20
+  - message:049f140c
+  - message:10369fff
+  - message:6193374f
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In post-install builds over an hour, a heavy step starts only after measured peak memory fits free memory, units finish inside the survival window, completed units survive restarts, and no progress report calls a build moving without a live process check
+    window_days: 30
+  needs_review: false
+  rationale: 'The 2026-11-28 Somerton Man window shows gaps in long_detached_builds at revision 155d041fa6a194c6a15943b930c1f779232aea9b1282a3124c6d7c9582c9e663. It covers a supervisor, an external watchdog, a DONE marker and reporting the last log time, but it gives no memory budget preflight, no unit sizing rule and no live process check before a progress claim. The assistant reported the build on track at 13 of 40 takes in message 29f98d20 when it had been idle about 8 hours with no process running in message 049f140c, and the 4K render stayed at 0 of 80 segments in message 10369fff because it needed about 4 to 5 GB against about 1 GB free while one segment needed about 40 minutes against a kill about every 10 minutes. The live fixes were verified by a deliberate restart in message 6193374f but are not in the skill. Other candidates were rejected: the 120 terminal failures carry only bare tool call ids with no pattern, the handoff suppression counts show no skill fix, the Hindi plus real visuals Somerton order is a single film decision, all managed amendments show needs_review false, and only 7 learned skills are active so no consolidation is due.'
+  review_after: 2026-12-29T04:06:45.185188+00:00
+  reviewed_at: 2026-11-29T04:06:45.185188+00:00
+  run_id: sirun_f176861f2e7a416ebb6876acc4d9f324

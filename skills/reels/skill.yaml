@@ -1,0 +1,5 @@
+name: "reels"
+title: "Reels"
+description: "Make a finished vertical reel from one line: research, script approval, voice, word-synced captions, scenes, render, self-check, then caption and hashtags."
+category: "Work and knowledge"
+include_in_prompt: true

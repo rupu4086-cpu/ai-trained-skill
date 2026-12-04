@@ -1,0 +1,23 @@
+name: paid_checkout_verification
+title: Paid Checkout Verification
+description: Verify a paid checkout in a built app only from the payment provider before marking an order paid or unlocking content.
+category: Business
+include_in_prompt: false
+amends:
+  skill: app_creation
+  reviewed_revision: 2ec1db40f3b8f82851c89141632e9693f0880d6c5a4238717e2822287e10a78a
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - app_creation:2ec1db40f3b8f82851c89141632e9693f0880d6c5a4238717e2822287e10a78a
+  - paid_checkout_verification:38d5150966b947f0ba1fd7ec8b6fd63bd83e9211ccdb153d432bdd75ff20e1bc
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In post-install paid app builds, no order is marked paid and no paid content is unlocked without server-side verified payment, and any untested payment flow is reported as untested rather than live
+    window_days: 30
+  needs_review: false
+  rationale: 'The app_creation base changed from reviewed revision 339807ee949d31e9dca407f023bf1e3f11547f843a22ebd9c4f3c6c44a03fc48 to current revision 2ec1db40f3b8f82851c89141632e9693f0880d6c5a4238717e2822287e10a78a, which is why this amendment was marked for review. I read the current base at /opt/muse/skills/app-creation/SKILL.md: it still covers building and testing an app only in general and contains no server-side payment verification rule, no provider-record match, no webhook signature check, and no rule against unlocking content from a client-side callback. The amendment was therefore not absorbed by the base change and is still needed, so this proposal renews only its reviewed_revision with no content change.'
+  review_after: 2026-12-19T04:02:59.243227+00:00
+  reviewed_at: 2026-11-19T04:02:59.243227+00:00
+  run_id: sirun_e4effb955cdd4f53b37bbd71fa658ea2

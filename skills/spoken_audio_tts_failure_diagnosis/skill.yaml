@@ -1,0 +1,24 @@
+name: spoken_audio_tts_failure_diagnosis
+title: Diagnose a Repeated Voice Synthesis Failure
+description: Diagnose a voice synthesis failure that repeats with the same error instead of retrying the whole script again, and check that a new voice is intelligible before a full script is synthesized.
+category: Media
+include_in_prompt: false
+amends:
+  skill: spoken_audio
+  reviewed_revision: d3ab91a7a43223fcb57e225c4f19e2f645726593a988b318a8855fdedb7c8688
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - spoken_audio:d3ab91a7a43223fcb57e225c4f19e2f645726593a988b318a8855fdedb7c8688
+  - message:190e6c62
+  - message:9efc068d
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: A short test is checked before a full script, an unintelligible test stops the full render, and a second identical error stops identical retries
+    window_days: 30
+  needs_review: false
+  rationale: 'The spoken_audio base changed from reviewed revision 96b0cba72c6c905cedfefe85be107fef69af3a4b07075eef6ed190265a3c2a1a to current revision d3ab91a7a43223fcb57e225c4f19e2f645726593a988b318a8855fdedb7c8688. I read the current base: it still says only to listen when pronunciation matters and to keep a verbatim reading exactly as given, and it contains no test-before-full-script intelligibility gate and no second identical error stop. The amendment was not absorbed by the base change and is still needed, so this proposal renews only its reviewed_revision with no content change.'
+  review_after: 2027-01-02T04:08:04.544027+00:00
+  reviewed_at: 2026-12-03T04:08:04.544027+00:00
+  run_id: sirun_bfa9c34b5cef4f11a6af5603bbc7bb4b

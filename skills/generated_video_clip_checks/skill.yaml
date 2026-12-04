@@ -1,0 +1,19 @@
+name: generated_video_clip_checks
+title: Verify generated video clips before assembly
+description: Check every generated video clip for duration, frame count and corner marks before it is assembled into a film.
+category: Creation
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-fa4ada54-8d56-6394-8785-cc43738256d1
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In post-install AI video assemblies, every clip is checked for duration and frame count before assembly, truncated or corrupt clips are quarantined or regenerated or disclosed as freeze extended, every scene passes a four corner mark scan, and no film is claimed clean before that scan completes
+    window_days: 30
+  needs_review: false
+  rationale: 'Pitaji ki Cycle shipped with 21 of 54 Agnes clips truncated or corrupt, 27 lines freeze extended for 80.2 seconds, worst in opening scenes 00, 01 and 03, and the flaw was disclosed only before the public upload (assistant-msg-fa4ada54-8d56-6394-8785-cc43738256d1). The Kamla film had the same class of miss at the corner scan stage, where a Gemini sparkle in scene 00 survived the first clean pass and the user caught it. I read agnes-video at ~/workspace/custom-skills/agnes-video/SKILL.md and it covers generation, queue retry and cost in time, but gives no per-clip duration or frame count check and no corner scan. I read long_detached_builds and youtube_upload_signin and both cover total part counts and total duration, but neither checks an individual clip or its corners. Story 4 has a local frame-count checker and is only 10 of 115 scenes built, so a codified per-clip gate is timely and distinct. Other candidates were rejected: the detached-build stalls and time-estimate slips are already covered by managed skills inside their measurement windows, the 120 terminal failures carry only bare call ids with no attributable pattern, the repeated handoff suppression candidates have no skill-shaped fix, and the music rejection was a single instance corrected with user approval before the final. Repair: removed the one-way Agnes AI link from Available connectors, because ~/workspace/custom-connectors/custom.agnes-ai/CONNECTOR.md lists only Agnes Video Generator under Related skills and that custom connector doc is not managed by this loop (learning null), so a reciprocal entry cannot be added here; the skill now keeps only the template''s two closing bullets, as the template directs when no connector fits.'
+  review_after: 2026-12-28T04:02:59.334207+00:00
+  reviewed_at: 2026-11-28T04:02:59.334207+00:00
+  run_id: sirun_1d3b94c1394343d38c8b48e2b70cc74a

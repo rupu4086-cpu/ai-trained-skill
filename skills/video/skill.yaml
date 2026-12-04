@@ -1,0 +1,5 @@
+name: "video"
+title: "Video"
+description: "Make a finished narrated vertical video from one line: script approval, voice, word-level karaoke captions, animated SVG scenes, Remotion render, then social copy."
+category: "Work and knowledge"
+include_in_prompt: true

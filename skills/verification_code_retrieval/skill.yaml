@@ -1,0 +1,22 @@
+name: verification_code_retrieval
+title: Verification Code Retrieval
+description: Find the newest verification code for a sign-in or signup, tell a number-match prompt apart from a code, and open the fresh mail for the user to read without taking the code in chat.
+category: Privacy
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:68e5ad76
+  - message:8bd49d6b
+  - message:b42d4b89
+  - gmail:7c5cb3d1e23ba25b82f43e35e8593175eda87cf1c7fdd3bef38c85c055ddffdd
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In post-install verification-code sessions, the newest matching mail is opened first, its sent time is named, a Google number-match prompt is never reported as a code, and no code digits are read from a placeholder or pasted in chat
+    window_days: 30
+  needs_review: false
+  rationale: 'On 2026-12-03 the Instagram signup code saga repeated the same failure twice in one day: the assistant opened an old mail while the user corrected it twice, first in message 8bd49d6b saying the opened mail was old and the new code had just arrived, and it confused the Google sign-in number-match notification 23 with an Instagram code in message b42d4b89, while narrating browser steps as the user waited. The Gmail connector at /opt/hatch/connectors/gmail/CONNECTOR.md already states codes appear as a placeholder and must never be recovered, and youtube_upload_signin covers YouTube sign-in without secrets but has no Gmail search or newest-mail rule, and email-management covers general triage but has no code-specific newest-first or number-match rule. A focused skill adds the missing newest-first check, the sent-time confirmation, and the number-match distinction, which would have prevented both stale opens. Other evidence was checked and rejected: Story 4 Agnes 503 stalls are already covered by long_detached_builds and generated_video_clip_checks inside their measurement windows, the 58 terminal failures carry only bare call ids with no attributable pattern, ManyChat pricing was a one-off volatile lookup, and no amendment needs review and only 7 learned skills are active so no consolidation is due.'
+  review_after: 2027-01-03T04:07:43.594088+00:00
+  reviewed_at: 2026-12-04T04:07:43.594088+00:00
+  run_id: sirun_576c2e286efe4b07a473f41e624e4f86

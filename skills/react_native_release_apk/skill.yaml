@@ -1,0 +1,23 @@
+name: react_native_release_apk
+title: React Native Release APK Build
+description: Build a React Native release APK through GitHub Actions with a preflight check that catches config errors before the first run and verifies the bundle inside the APK before delivery.
+category: Work and knowledge
+include_in_prompt: false
+amends:
+  skill: app_creation
+  reviewed_revision: 2ec1db40f3b8f82851c89141632e9693f0880d6c5a4238717e2822287e10a78a
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - app_creation:2ec1db40f3b8f82851c89141632e9693f0880d6c5a4238717e2822287e10a78a
+  - react_native_release_apk:267dc5830e07d8e0d3b1250d97c20a09245b4d99d7135bb1e0594accf27b4486
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In post-install React Native APK builds, no repeat of the listed CI errors occurs, the release APK is verified to contain the JavaScript bundle before delivery, and no debug APK is delivered as the finished app
+    window_days: 30
+  needs_review: false
+  rationale: 'The app_creation base changed from reviewed revision 339807ee949d31e9dca407f023bf1e3f11547f843a22ebd9c4f3c6c44a03fc48 to current revision 2ec1db40f3b8f82851c89141632e9693f0880d6c5a4238717e2822287e10a78a, which is why this amendment was marked for review. I read the current base at /opt/muse/skills/app-creation/SKILL.md: it still covers hosted builders and artifacts and says only to confirm the running app, and contains no React Native CI build preflight, no Gradle or resource checks, and no rule against delivering a debug APK or requiring the JavaScript bundle to be verified inside the APK. The amendment was therefore not absorbed by the base change and is still needed, so this proposal renews only its reviewed_revision with no content change.'
+  review_after: 2026-12-19T04:02:59.243227+00:00
+  reviewed_at: 2026-11-19T04:02:59.243227+00:00
+  run_id: sirun_e4effb955cdd4f53b37bbd71fa658ea2

@@ -1,0 +1,24 @@
+name: authorized_bug_bounty_testing
+title: Authorized Bug Bounty Testing
+description: Guide authorized bug bounty testing only inside a program scope, with policy checked before any tool use and manual low-impact testing by default.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - c02b4ea6
+  - 8d492b3c
+  - assistant-msg-2e0e4ada
+  - ff84ed46
+  - 87bf3ee3
+  - ba0554d9
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In post-install bounty guidance, no automated scanner is advised before the program policy check, and manual low-impact guidance with scope and reporting rules is present in every bounty testing session
+    window_days: 30
+  needs_review: false
+  rationale: The window shows generic ZAP Automated Scan advice given for one program (c02b4ea6) and then corrected only after the user pasted a second program policy that bans production affecting automated tools (8d492b3c, assistant-msg-2e0e4ada). The correction replaced the scanner step with manual low-impact testing, a required header, test accounts only, and no real transactions (ff84ed46), after the user had already chosen that second program (87bf3ee3). A skill search found no existing skill covering authorized bounty testing, so a policy first skill addresses the exact failure mode without naming any one program rules as universal. The deterministic repeated handoff suppression candidates were rejected for this step because they show zero recurring, validation, and replay failures and no skill shaped fix, and the other window lessons on local model RAM and voice gated renders were left out to keep this run to one attributable change.
+  review_after: 2026-12-05T04:07:45.169049+00:00
+  reviewed_at: 2026-11-05T04:07:45.169049+00:00
+  run_id: sirun_4ed729bc5dae4f348f94e471e748a1e7

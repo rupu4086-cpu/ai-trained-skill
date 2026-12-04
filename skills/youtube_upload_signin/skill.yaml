@@ -1,0 +1,27 @@
+name: youtube_upload_signin
+title: YouTube Upload Sign-In and Posting
+description: Verify the signed-in YouTube channel and sign in through the browser secure flow, then upload and verify the video, without taking passwords, codes or phone numbers in chat.
+category: Business
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-f3e847e0
+  - assistant-msg-f2141290
+  - assistant-msg-6e8759d8
+  - assistant-msg-867dbb82
+  - assistant-msg-8d523fd7
+  - assistant-msg-e7964916
+  - 3b17056e
+  - c87c9f32
+  - d4dc9250
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In post-install YouTube sessions, no film is queued for upload until its checked resolution, duration and file size and any quality trade off from shrinking it have been told to the user and confirmed, no 720p file is uploaded to the story channel, and no film is claimed ready until rendered parts are counted against the total planned parts and the assembled duration is verified against the planned duration.
+    window_days: 30
+  needs_review: false
+  rationale: A story-channel film was once uploaded in 720p without disclosing the source resolution before the upload, and the assistant first claimed shrinking the file would make no quality difference and then corrected that claim after the user challenged it. The user ordered the published video deleted at once. The skill as read has a completeness check and a no firm live time rule, but no pre-upload disclosure of checked resolution, size or quality trade off, no story-channel 4K rule, and no browser limit versus YouTube limit distinction. Adding a disclosure gate before any upload queues addresses the exact missing test.
+  review_after: 2027-01-02T04:08:04.544027+00:00
+  reviewed_at: 2026-12-03T04:08:04.544027+00:00
+  run_id: sirun_bfa9c34b5cef4f11a6af5603bbc7bb4b
